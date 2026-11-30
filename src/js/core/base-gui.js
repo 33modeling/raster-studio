@@ -285,7 +285,7 @@ class Base_gui_class {
 	}
 
 	load_translations() {
-		var lang = this.Helper.getCookie('language');
+		var lang = this.Helper.getCookie('language') || 'ko';
 		
 		//load from params
 		var params = this.Helper.get_url_parameters();

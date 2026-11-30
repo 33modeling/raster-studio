@@ -2,6 +2,9 @@ const menuDefinition = [
 	{
 		name: 'File',
 		children: [
+			{name: 'PSD 열기', target: 'file/psd.open'},
+			{name: 'PSD 저장', target: 'file/psd.save'},
+			{name: '텍스트 파일을 레이어로', target: 'file/text-layer.open'},
 			{
 				name: 'New',
 				target: 'file/new.new'
