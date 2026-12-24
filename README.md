@@ -4,6 +4,40 @@
 
 브라우저에서 사진을 편집하고 레이어가 있는 PSD를 주고받는 한국어 이미지 편집기입니다. ZIP을 내려받아 압축을 풀고 Chrome에서 `index.html`을 열면 됩니다. 배포용 번들은 `dist/`에 포함했습니다.
 
+<!-- code-structure:begin -->
+## 코드 구조
+
+![raster-studio · 코드 구조](./docs/code-structure.svg)
+
+[원본 SVG](./docs/code-structure.svg) · [분석 기준 `c079a588c9`](https://github.com/33modeling/raster-studio/tree/c079a588c984e0d4230bc1410f99999e087bee0a)
+
+<details>
+<summary>그림에 표시한 경로와 근거</summary>
+
+- [`src/js/main.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/main.js)
+  - [L15](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/main.js#L15) 가져옴 → [`src/js/app.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/app.js)
+  - [L17](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/main.js#L17) 가져옴 → [`src/js/core/components/index.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/index.js)
+  - [L25](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/main.js#L25) 가져옴 → [`src/js/actions/index.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/actions/index.js)
+- [`src/js/actions/index.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/actions/index.js)
+  - [L1](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/actions/index.js#L1) 가져옴 → [`src/js/actions/activate-tool.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/actions/activate-tool.js)
+  - [L2](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/actions/index.js#L2) 가져옴 → [`src/js/actions/add-layer-filter.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/actions/add-layer-filter.js)
+  - [L3](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/actions/index.js#L3) 가져옴 → [`src/js/actions/autoresize-canvas.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/actions/autoresize-canvas.js)
+- [`src/js/core/components/index.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/index.js)
+  - [L2](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/index.js#L2) 가져옴 → [`src/js/core/components/color-input.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-input.js)
+  - [L3](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/index.js#L3) 가져옴 → [`src/js/core/components/color-picker-gradient.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-picker-gradient.js)
+  - [L4](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/index.js#L4) 가져옴 → [`src/js/core/components/number-input.js`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/number-input.js)
+- [`src/js/core/components/color-picker-gradient.js:62`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-picker-gradient.js#L62) · [`on_mouse_down_secondary_pick`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-picker-gradient.js#L62)
+  - [L73](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-picker-gradient.js#L73) 호출식 → [`set_hsv`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-picker-gradient.js#L121)
+  - [L83](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-picker-gradient.js#L83) 호출식 → [`generate_on_mouse_move_window`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-picker-gradient.js#L96)
+  - [L84](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-picker-gradient.js#L84) 호출식 → [`generate_on_mouse_up_window`](https://github.com/33modeling/raster-studio/blob/c079a588c984e0d4230bc1410f99999e087bee0a/src/js/core/components/color-picker-gradient.js#L112)
+
+[AGENTS.md](./AGENTS.md)
+
+표시한 버전에서 확인한 경로만 발췌했습니다. 실행 순서와 조건별 분기는 해당 줄에서 확인하세요.
+
+</details>
+<!-- code-structure:end -->
+
 ## 편집과 저장
 
 - **파일 → 열기**에서 사진을 선택하거나 캔버스에 끌어놓습니다. 왼쪽 도구에서 브러시, 지우개, 복제, 채우기, 자르기, 선택, 글자를 사용할 수 있습니다.
