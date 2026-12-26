@@ -37,21 +37,15 @@ class Base_tools_class {
 	}
 
 	dragStart(event) {
-		var _this = this;
-
-		var mouse = _this.get_mouse_info(event, true);
-		_this.mouse_click_pos[0] = mouse.x;
-		_this.mouse_click_pos[1] = mouse.y;
-
-		//update
-		_this.set_mouse_info(event);
-
-		_this.is_drag = true;
-		_this.speed_average = 0;
-
-		var mouse = _this.get_mouse_info(event, true);
-		_this.mouse_last_click_pos[0] = mouse.x;
-		_this.mouse_last_click_pos[1] = mouse.y;
+		// A press can arrive without a preceding move, especially on touch screens.
+		this.is_drag = true;
+		this.speed_average = 0;
+		this.set_mouse_info(event);
+		const mouse = config.mouse;
+		this.mouse_click_pos[0] = mouse.click_x = mouse.x;
+		this.mouse_click_pos[1] = mouse.click_y = mouse.y;
+		this.mouse_last_click_pos[0] = mouse.x;
+		this.mouse_last_click_pos[1] = mouse.y;
 	}
 
 	dragMove(event) {
@@ -72,19 +66,19 @@ class Base_tools_class {
 		
 		//collect mouse info
 		document.addEventListener('mousedown', function (event) {
-			if(_this.is_touch == true)
+			if (_this.is_touch || event.sourceCapabilities?.firesTouchEvents)
 				return;
 
 			_this.dragStart(event);
 		});
 		document.addEventListener('mousemove', function (event) {
-			if(_this.is_touch == true)
+			if (_this.is_touch || event.sourceCapabilities?.firesTouchEvents)
 				return;
 
 			_this.dragMove(event);
 		});
 		document.addEventListener('mouseup', function (event) {
-			if(_this.is_touch == true)
+			if (_this.is_touch || event.sourceCapabilities?.firesTouchEvents)
 				return;
 
 			_this.dragEnd(event);
@@ -100,9 +94,12 @@ class Base_tools_class {
 			if (event.target.id === "canvas_minipaint" && !$('.scroll').has($(event.target)).length)
 				event.preventDefault();
 		}, {passive: false});
-		document.addEventListener('touchend', function (event) {
+		const endTouch = (event) => {
+			_this.is_touch = event.touches.length > 0;
 			_this.dragEnd(event);
-		});
+		};
+		document.addEventListener('touchend', endTouch);
+		document.addEventListener('touchcancel', endTouch);
 		
 		//on resize
 		window.addEventListener('resize', function (event) {
@@ -197,7 +194,7 @@ class Base_tools_class {
 	}
 
 	get_mouse_info(event) {
-		if(typeof event != "undefined" && typeof mouse.x == "undefined"){
+		if (event && config.mouse.x === undefined) {
 			//mouse not set yet - set it now...
 			this.set_mouse_info(event);
 		}

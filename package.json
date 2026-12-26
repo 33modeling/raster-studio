@@ -14,7 +14,7 @@
     "server": "webpack serve --mode development --env development --open",
     "dev": "webpack --mode development",
     "build": "webpack --mode production",
-    "test": "node tests/editor-roundtrip.mjs"
+    "test": "node --test tests/image-store.test.mjs && node tests/editor-roundtrip.mjs"
   },
   "repository": {
     "type": "git",

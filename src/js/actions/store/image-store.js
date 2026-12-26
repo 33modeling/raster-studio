@@ -69,7 +69,10 @@ export default {
                         // Delete history from previous session
                         try {
                             await this.delete_all();
-                        } catch (error) {}
+                        } catch (error) {
+                            // A previous session may still own IDs under the old prefix.
+                            tabUuid = uuidv4();
+                        }
                         // Ping localStorage for as long as this browser tab is open
                         localStorage.setItem('history_usage_ping', new Date().getTime() + '');
                         setInterval(() => {
@@ -214,7 +217,7 @@ export default {
                     resolve();
                 };
                 getAllImagesRequest.onerror = function () {
-                    reject(request.error);
+                    reject(getAllImagesRequest.error);
                 };
             });
         }

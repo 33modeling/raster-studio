@@ -3,6 +3,7 @@
  * author: Vilius L.
  */
 
+import alertify from './../../../../node_modules/alertifyjs/build/alertify.min.js';
 import app from './../../app.js';
 import config from './../../config.js';
 import Dialog_class from './../../libs/popup.js';

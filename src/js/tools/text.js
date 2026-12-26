@@ -1603,8 +1603,18 @@ class Text_editor_class {
 							' ' + (span.meta.size || metaDefaults.size) + 'px' +
 							' ' + family;
 					}
-					let spanAscenderSize = isHorizontalTextDirection ? fontMetrics.baseline : ctx.measureText(character).width;
-					let spanDescenderSize = isHorizontalTextDirection ? Math.abs(fontMetrics.baseline - fontMetrics.height) : ctx.measureText(character).width;
+					let spanAscenderSize, spanDescenderSize;
+					if (isHorizontalTextDirection) {
+						spanAscenderSize = fontMetrics.baseline;
+						spanDescenderSize = Math.abs(fontMetrics.baseline - fontMetrics.height);
+					} else {
+						// All glyphs in a vertical column share the same center line.
+						let width = 0;
+						for (const glyph of span.text || 'M') {
+							width = Math.max(width, ctx.measureText(glyph).width);
+						}
+						spanAscenderSize = spanDescenderSize = width / 2;
+					}
 					if (leading) {
 						spanAscenderSize += leading;
 						if (spanAscenderSize < 0) {
@@ -1646,11 +1656,7 @@ class Text_editor_class {
 
 		try {
 
-			let options = options || {};
 			let isSelectionEmpty = this.selection.is_empty();
-
-			ctx.textAlign = 'left';
-			ctx.textBaseline = 'alphabetic';
 
 			const boundary = layer.params.boundary;
 			let drawOffsetTop = layer.y + 1;
@@ -1660,6 +1666,10 @@ class Text_editor_class {
 			const isHorizontalTextDirection = ['ltr', 'rtl'].includes(textDirection);
 			const isNegativeTextDirection = ['rtl', 'btt'].includes(textDirection);
 
+			ctx.textAlign = isHorizontalTextDirection ? 'left' : 'center';
+			ctx.textBaseline = isHorizontalTextDirection ? 'alphabetic' : 'middle';
+			const advanceStart = isHorizontalTextDirection ? drawOffsetLeft : drawOffsetTop;
+			const crossStart = isHorizontalTextDirection ? drawOffsetTop : drawOffsetLeft;
 			const wrapSizes = this.lineRenderInfo.wrapSizes;
 			let lineIndex = 0;
 			let wrapIndex = 0;
@@ -1732,13 +1742,13 @@ class Text_editor_class {
 						// Loop through each letter in each span and draw it
 						for (let c = 0; c < span.text.length; c++) {
 							const letter = span.text.charAt(c);
-							const lineStart = Math.round(drawOffsetTop + wrapSizes[wrapIndex].offset);
+							const lineStart = Math.round(crossStart + wrapSizes[wrapIndex].offset);
 							const letterWidth = characterOffsets[characterIndex + 1] - characterOffsets[characterIndex];
 							const letterHeight = Math.round(wrapSizes[wrapIndex].size);
-							const textDirectionOffset = drawOffsetLeft + characterOffsets[characterIndex];
-							const wrapDirectionOffset = Math.round(drawOffsetTop + wrapSizes[wrapIndex].offset + wrapSizes[wrapIndex].baseline);
+							const textDirectionOffset = advanceStart + characterOffsets[characterIndex];
+							const wrapDirectionOffset = Math.round(crossStart + wrapSizes[wrapIndex].offset + wrapSizes[wrapIndex].baseline);
 							const letterDrawX = isHorizontalTextDirection ? textDirectionOffset + kerning : wrapDirectionOffset;
-							const letterDrawY = isHorizontalTextDirection ? wrapDirectionOffset : textDirectionOffset + kerning;
+							const letterDrawY = isHorizontalTextDirection ? wrapDirectionOffset : textDirectionOffset + kerning + letterWidth / 2;
 							let isLetterSelected = false;
 							if (this.selection.isVisible) {
 								if (!isSelectionEmpty) {
@@ -1809,8 +1819,8 @@ class Text_editor_class {
 
 						if (span.text.length === 0) {
 							if (cursorLine === lineIndex && cursorCharacter === lineLetterCount) {
-								const lineStart = Math.round(drawOffsetTop + wrapSizes[wrapIndex].offset);
-								const textDirectionOffset = drawOffsetLeft + characterOffsets[0] + (lineIndex === 0 ? (boundary === 'dynamic' ? 5 : 2) : 0);
+								const lineStart = Math.round(crossStart + wrapSizes[wrapIndex].offset);
+								const textDirectionOffset = advanceStart + characterOffsets[0] + (lineIndex === 0 ? (boundary === 'dynamic' ? 5 : 2) : 0);
 								const letterWidth = 3;
 								const letterHeight = Math.round(wrapSizes[wrapIndex].size);
 								cursorStartX = (isHorizontalTextDirection ? textDirectionOffset : lineStart) - 0.5;

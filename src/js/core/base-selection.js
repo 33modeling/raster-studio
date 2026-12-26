@@ -61,7 +61,7 @@ class Base_selection_class {
 	events() {
 		document.addEventListener('mousedown', (e) => {
 			this.is_drag = false;
-			if(this.is_touch == true)
+			if (this.is_touch || e.sourceCapabilities?.firesTouchEvents)
 				return;
 			if (!e.target.closest('#main_wrapper'))
 				return;
@@ -69,12 +69,12 @@ class Base_selection_class {
 			this.selected_object_actions(e);
 		});
 		document.addEventListener('mousemove', (e) => {
-			if(this.is_touch == true)
+			if (this.is_touch || e.sourceCapabilities?.firesTouchEvents)
 				return;
 			this.selected_object_actions(e);
 		});
 		document.addEventListener('mouseup', (e) => {
-			if(this.is_touch == true)
+			if (this.is_touch || e.sourceCapabilities?.firesTouchEvents)
 				return;
 			this.selected_object_actions(e);
 		});
@@ -92,7 +92,12 @@ class Base_selection_class {
 			this.selected_object_actions(event);
 		}, {passive: false});
 		document.addEventListener('touchend', (event) => {
+			this.is_touch = event.touches.length > 0;
 			this.selected_object_actions(event);
+		});
+		document.addEventListener('touchcancel', () => {
+			this.is_touch = false;
+			this.is_drag = false;
 		});
 	}
 

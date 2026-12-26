@@ -4,9 +4,10 @@ import fs from 'node:fs/promises';
 const base = process.cwd();
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--no-sandbox']});
 try{
-const p=await browser.newPage({viewport:{width:1440,height:900}});
-p.setDefaultTimeout(7000);
-p.on('pageerror',e=>console.log('PAGE ERROR',e.message));
+const p=await browser.newPage({offline:true,viewport:{width:1440,height:900}});
+p.setDefaultTimeout(15000);
+const pageErrors=[];
+p.on('pageerror',e=>pageErrors.push(e.message));
 p.on('dialog',async d=>{console.log('DIALOG',d.message());await d.accept()});
 await p.goto('file://'+base+'/index.html');
 await p.waitForFunction(()=>window.AppConfig?.layer);
@@ -25,5 +26,40 @@ assert.deepEqual(data,{size:[16,16],children:[['Red',false,255,255,0,0,255],['Bl
 await file('텍스트 파일을 레이어로','words.txt','text/plain',Buffer.from('Hello\n안녕'));
 await p.waitForFunction(()=>AppConfig.layer.type==='text');
 assert.deepEqual(await p.evaluate(()=>AppConfig.layer.data.map(l=>l[0].text)),['Hello','안녕']);
+const vertical = await p.evaluate(() => {
+  const layer = { ...AppConfig.layer, x:0, y:0, width:240, height:240,
+    params:{ ...AppConfig.layer.params, text_direction:'ttb', wrap_direction:'ltr' } };
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  Layers.render_object(ctx, layer);
+  return ctx.getImageData(0,0,256,256).data.some((value,index) => index%4===3 && value>0);
+});
+assert.equal(vertical, true, 'mixed Korean and English vertical text paints glyphs');
+const pointers = await p.evaluate(() => {
+  const tracker = document.getElementById('mouse');
+  const point = new Touch({identifier:1, target:document.body, clientX:28, clientY:56});
+  for (const type of ['touchstart','touchend']) {
+    document.body.dispatchEvent(new TouchEvent(type, {
+      touches:type==='touchstart' ? [point] : [], changedTouches:[point], bubbles:true,
+    }));
+  }
+  tracker.id = 'isolated-mouse';
+  try {
+    return [40,100].map(clientX => {
+      const event = { bubbles:true, clientX, clientY:56 };
+      document.body.dispatchEvent(new MouseEvent('mousedown', event));
+      const { x, click_x, is_drag } = AppConfig.mouse;
+      document.body.dispatchEvent(new MouseEvent('mouseup', event));
+      return [x, click_x, is_drag];
+    });
+  } finally { tracker.id = 'mouse'; }
+});
+assert.notEqual(pointers[0][0], pointers[1][0], 'each pointer press is sampled');
+for (const [x, clickX, dragging] of pointers) {
+  assert.equal(clickX, x);
+  assert.equal(dragging, true);
+}
+assert.deepEqual(pageErrors, []);
 console.log('PASS PSD open/save pixel, order, visibility, opacity; editable text import.');
 }finally{await browser.close()}
