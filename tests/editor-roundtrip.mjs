@@ -20,6 +20,20 @@ async function menu(label){await p.locator('#main_menu_0_0').click();await p.get
 async function file(label,name,mimeType,buffer){const event=p.waitForEvent('filechooser');await menu(label);await (await event).setFiles({name,mimeType,buffer})}
 await file('PSD 열기','in.psd','application/octet-stream',Buffer.from(bytes));
 await p.waitForFunction(()=>AppConfig.layers.some(x=>x.name==='Blue'));
+await p.evaluate(async()=>await Layers.select(AppConfig.layers.find(x=>x.name==='Blue').id));
+const visibility=()=>p.evaluate(()=>Object.fromEntries(AppConfig.layers.map(x=>[x.name,!!x.visible])));
+const isolate=async()=>{
+ await p.locator('#main_menu_0_4').click();
+ await p.getByText('선택 레이어만 보기',{exact:true}).last().click();
+};
+assert.deepEqual(await visibility(),{Blue:false,Red:true});
+await isolate();
+await p.waitForFunction(()=>AppConfig.layers.every(x=>x.visible===(x.name==='Blue')));
+assert.deepEqual(await visibility(),{Blue:true,Red:false});
+await isolate(); // 이미 선택 레이어만 보이면 새 실행 취소 항목을 추가하지 않는다.
+await p.evaluate(()=>State.undo_action());
+assert.deepEqual(await visibility(),{Blue:false,Red:true});
+console.log('PASS isolated a hidden layer, repeated action was a no-op, single undo restored visibility.');
 const download=p.waitForEvent('download');await menu('PSD 저장');const out=await fs.readFile(await (await download).path());
 const data=await p.evaluate(b=>{const d=agPsd.readPsd(new Uint8Array(b));return {size:[d.width,d.height],children:d.children.map(l=>[l.name,!!l.hidden,Math.round(l.opacity*255),...l.canvas.getContext('2d').getImageData(5,5,1,1).data]),pixel:[...d.canvas.getContext('2d').getImageData(5,5,1,1).data]}},[...out]);
 assert.deepEqual(data,{size:[16,16],children:[['Red',false,255,255,0,0,255],['Blue',true,128,0,0,255,255]],pixel:[255,0,0,255]});

@@ -314,6 +314,10 @@ const menuDefinition = [
 				target: 'layer/visibility.toggle'
 			},
 			{
+				name: '선택 레이어만 보기',
+				target: 'layer/visibility.isolate'
+			},
+			{
 				name: 'Delete',
 				target: 'layer/delete.delete'
 			},
