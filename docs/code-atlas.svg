@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="label" width="1000" height="942" viewBox="0 0 1000 942" font-family="DejaVu Sans Mono, Noto Sans CJK KR, monospace"><title id="label">raster-studio · 유지보수 점검</title><rect width="100%" height="100%" rx="12" fill="#f4f8fa"/>
 <text x="28" y="40" fill="#152f45" font-size="23" font-weight="650">raster-studio</text>
-<text x="797" y="39" fill="#425e70" font-size="17" font-weight="450">Git / dc9f95ee66</text>
+<text x="797" y="39" fill="#425e70" font-size="17" font-weight="450">Git / 1148f51ccb</text>
 <path d="M28 60L972 60" stroke="#b8ccd5" stroke-width="1.8"/>
 <text x="28" y="94" fill="#05635d" font-size="16" font-weight="650">01</text>
 <text x="75" y="94" fill="#152f45" font-size="19" font-weight="650">입출력 관련 코드 위치</text>
@@ -23,32 +23,32 @@
 <text x="28" y="244" fill="#05635d" font-size="16" font-weight="650">02</text>
 <text x="75" y="244" fill="#152f45" font-size="19" font-weight="650">주요 구문 순서   /   text.js  ·  render</text>
 <path d="M164 267L164 465" stroke="#05635d" stroke-width="1.8"/>
-<text x="43" y="288" fill="#425e70" font-size="16" font-weight="450">L1642</text>
+<text x="43" y="288" fill="#425e70" font-size="16" font-weight="450">L1652</text>
 <path d="M165 282L244 282" stroke="#05635d" stroke-width="1.8"/>
 <path d="M244 282l-9 -5v10Z" fill="#05635d"/>
 <text x="186" y="277" fill="#05635d" font-size="12" font-weight="450">호출</text>
 <text x="266" y="288" fill="#152f45" font-size="17" font-weight="650">calculate_text_placement()</text>
-<text x="43" y="321" fill="#425e70" font-size="16" font-weight="450">L1650</text>
+<text x="43" y="321" fill="#425e70" font-size="16" font-weight="450">L1659</text>
 <path d="M165 315L244 315" stroke="#05635d" stroke-width="1.8"/>
 <path d="M244 315l-9 -5v10Z" fill="#05635d"/>
 <text x="186" y="310" fill="#05635d" font-size="12" font-weight="450">호출</text>
 <text x="266" y="321" fill="#152f45" font-size="17" font-weight="650">is_empty()</text>
-<text x="43" y="354" fill="#425e70" font-size="16" font-weight="450">L1660</text>
+<text x="43" y="354" fill="#425e70" font-size="16" font-weight="450">L1666</text>
 <path d="M165 348L244 348" stroke="#05635d" stroke-width="1.8"/>
 <path d="M244 348l-9 -5v10Z" fill="#05635d"/>
 <text x="186" y="343" fill="#05635d" font-size="12" font-weight="450">호출</text>
 <text x="266" y="354" fill="#152f45" font-size="17" font-weight="650">includes()</text>
-<text x="43" y="387" fill="#425e70" font-size="16" font-weight="450">L1670</text>
+<text x="43" y="387" fill="#425e70" font-size="16" font-weight="450">L1680</text>
 <path d="M165 381L244 381" stroke="#05635d" stroke-width="1.8"/>
 <path d="M244 381l-9 -5v10Z" fill="#05635d"/>
 <text x="186" y="376" fill="#05635d" font-size="12" font-weight="450">호출</text>
 <text x="266" y="387" fill="#152f45" font-size="17" font-weight="650">save()</text>
-<text x="43" y="420" fill="#425e70" font-size="16" font-weight="450">L1672</text>
+<text x="43" y="420" fill="#425e70" font-size="16" font-weight="450">L1682</text>
 <path d="M165 414L244 414" stroke="#05635d" stroke-width="1.8"/>
 <path d="M244 414l-9 -5v10Z" fill="#05635d"/>
 <text x="186" y="409" fill="#05635d" font-size="12" font-weight="450">호출</text>
 <text x="266" y="420" fill="#152f45" font-size="17" font-weight="650">translate()</text>
-<text x="43" y="453" fill="#425e70" font-size="16" font-weight="450">L1673</text>
+<text x="43" y="453" fill="#425e70" font-size="16" font-weight="450">L1683</text>
 <path d="M165 447L244 447" stroke="#05635d" stroke-width="1.8"/>
 <path d="M244 447l-9 -5v10Z" fill="#05635d"/>
 <text x="186" y="442" fill="#05635d" font-size="12" font-weight="450">호출</text>
@@ -84,7 +84,7 @@
 <text x="575" y="779" fill="#05635d" font-size="16" font-weight="650">npm run test</text>
 <path d="M28 817L972 817" stroke="#b8ccd5" stroke-width="1.8"/>
 <text x="32" y="849" fill="#425e70" font-size="16" font-weight="450">테스트 후보</text>
-<text x="32" y="883" fill="#152f45" font-size="24" font-weight="650">1</text>
+<text x="32" y="883" fill="#152f45" font-size="24" font-weight="650">2</text>
 <text x="270" y="849" fill="#425e70" font-size="16" font-weight="450">순환 그룹</text>
 <text x="270" y="883" fill="#a44019" font-size="24" font-weight="650">1</text>
 <text x="508" y="849" fill="#425e70" font-size="16" font-weight="450">동일 파일 그룹</text>
