@@ -1,44 +1,46 @@
-> **작업 순서** · 이 문서와 [프로젝트 안내](./README.md)를 먼저 읽는다. 수정할 파일까지 경로를 따라 하위 지침을 확인하고, 기존 변경 사항과 이번 작업의 검증 범위를 구분한다.
-
 <!-- repo-navigation:begin -->
-# 에이전트 작업 가이드 · raster-studio
+# raster-studio 작업 지침
 
 Raster Studio — 브라우저에서 사진을 편집하고 레이어가 있는 PSD를 주고받는 한국어 이미지 편집기입니다. ZIP을 내려받아 압축을 풀고 Chrome에서 index.html을 열면 됩니다. 배포용 번들은 dist/에 포함했습니다.
 
-- 작업 전 읽을 문서 · `README.md`.
+먼저 `README.md`를 읽는다. 더 필요하면 `docs/code-atlas.md`(데이터 흐름과 바꿀 때 영향받는 곳)를 본다. 고칠 파일이 있는 폴더에 `AGENTS.md`가 따로 있으면 그 규칙을 먼저 따른다.
 
-## 변경 지점 찾기
+## 명령
 
-- 환경·빌드 설정 · `package.json`. 버전과 작업 디렉터리를 확인하고 기존 잠금 파일을 유지한다.
-- 진입 후보 — `src/js/app.js`
-- 진입 후보 — `src/js/main.js`
-- 설정·등록 — `src/js/config.js`
-- 화면 구성 — `index.html` · `main_menu`, `main_wrapper`, `action_attributes`, `undo_button`
-- 화면 구성 — `src/js/actions/index.js`
-- 요청 처리 — `service-worker.js` · `fetch`
-- `src/css/layout.css` · `main_wrapper`, `loaded`, `wrapper`, `trn`
-- 화면 구성 — `src/js/core/components/index.js`
+저장소 맨 위 폴더에서 실행한다.
 
-## 함께 추적할 참조
+```bash
+npm ci         # 의존성 설치, `node_modules`가 없을 때만
+npm test       # node --test tests/image-store.test.mjs && node tests/editor-roundtrip.mjs
+npm run build  # webpack --mode production
+```
 
-- `src/js/main.js`에서 참조하는 경로 · `src/css/reset.css`, `src/css/utility.css`, `src/css/component.css`, `src/css/layout.css`.
-- `src/js/actions/index.js`에서 참조하는 경로 · `src/js/actions/activate-tool.js`, `src/js/actions/add-layer-filter.js`, `src/js/actions/autoresize-canvas.js`, `src/js/actions/bundle.js`.
-- `src/js/core/components/index.js`에서 참조하는 경로 · `src/js/core/components/color-input.js`, `src/js/core/components/color-picker-gradient.js`, `src/js/core/components/number-input.js`, `src/js/core/components/range.js`.
-- `tests/editor-roundtrip.mjs`에서 참조하는 경로 · `index.html`.
-- 이름이나 형식을 바꾸기 전에 참조 측의 기본값과 경로 해석을 확인한다. 직접 적힌 참조만으로 동적 로딩이나 모든 호출 관계가 드러나지는 않는다.
-- 작성 당시 변경 이력에서 함께 살펴볼 파일 · `evidence/REPORT.ko.md`, `evidence/layer-creation.summary.json`, `index.html`. 작업 시점에는 `git log -5 --oneline -- .`에서 범위를 다시 확인한다.
+서버를 띄우는 명령(`npm run server`, `npm run dev`)은 사용자가 시켰을 때만 쓴다.
 
-## 작업 순서와 회귀 기준
+## 고치는 곳
 
-- `service-worker.js` · `install`, `fetch` 이벤트 등록 지점을 찾는다. 동일 동작에서 핸들러가 두 번 불리거나 화면 전환 후 남는지 확인한다.
-- 대표 입력 한 건으로 변경 전 결과를 남긴다. 정상 입력과 빈 값, 경계값을 비교한다. 성공 후 같은 동작을 다시 수행했을 때 이전 결과와 상태가 섞이지 않는지 확인한다.
-- 모바일 세로 화면과 넓은 화면에서 긴 제목, 키보드 포커스, 뒤로 이동과 다시 열기를 확인한다. 표시만 바꾼 경우 저장 형식과 원본 값이 유지되는지 대조한다.
-- `service-worker.js` · 느린 응답, 실패 응답, 이전 요청이 나중에 도착한 경우를 대역으로 확인한다. 외부 연결 없이 재현 가능하게 한다.
+- `src/js/app.js`: 시작 파일
+- `src/js/main.js`: 시작 파일
+- `src/js/config.js`: 설정·등록
+- `index.html`: 화면과 스타일
+- `src/js/actions/index.js`: 화면과 스타일
+- `service-worker.js`: 요청 처리
+- `src/js/core/components/index.js`: 화면과 스타일
+- `src/css/layout.css`
+- `tests/`: 검사. 동작을 바꾸면 그 동작을 확인하는 검사도 함께 고친다.
+- `dist/`는 `npm run build`가 만들고 저장소에도 들어 있다. 직접 고치지 말고 다시 만들어 원본과 함께 커밋한다.
 
-## 검증과 인계
+## 일하는 규칙
 
-- `tests/editor-roundtrip.mjs`에서 `index.html` 참조를 확인한다.
-- 기존 의존성 환경에서 `package.json`의 실행 내용을 확인한다. 변경 범위에 맞춰 `npm test` → `npm run build` 순으로 선택한다.
-- 검사 후보 · `tests/editor-roundtrip.mjs` — `surface`, `menu`.
-- 작업 전후 `git status --short`로 기존 변경을 구분한다. `git diff --cached --check`와 `git diff --cached --stat`으로 커밋 범위를 확인한다. 실행한 검사와 미실행 사유를 구분하고 인증값과 개인 자료는 제외한다.
+- 질문에는 답만 한다. 고치라는 말이 있을 때 고치고, 시킨 범위만 바꾼다.
+- 시작할 때 `git status --short`를 본다. 내가 바꾸지 않은 변경은 그대로 두고, 내 파일만 골라 커밋한다.
+- 파일 이름, 명령, 숫자는 기억이 아니라 파일을 열어 확인하고 쓴다. 확인하지 못한 것은 확인하지 못했다고 적는다.
+- 비밀번호, 토큰, 개인 자료는 커밋과 출력에 넣지 않는다. 커밋 문구와 파일에 AI 도구 이름이나 서명을 넣지 않는다.
+
+## 끝내는 기준
+
+1. 바꾼 뒤 `npm test`, `npm run build` 중 바꾼 부분에 해당하는 것을 실행했고 모두 통과했다. 실패하면 출력 그대로 보고하고 원인을 고친다.
+2. 화면을 바꿨으면 폭 390px과 1280px에서 글자 넘침, 가로 스크롤, 콘솔 오류가 없는지 봤다.
+3. 커밋하고 push한 뒤 `git ls-remote origin HEAD`가 내 커밋과 같은지 확인했다.
+4. 보고에 바뀐 점, 실행한 명령과 결과, 하지 못한 확인을 적었다.
 <!-- repo-navigation:end -->
