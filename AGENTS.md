@@ -44,3 +44,24 @@ npm run build  # webpack --mode production
 3. 커밋하고 push한 뒤 `git ls-remote origin HEAD`가 내 커밋과 같은지 확인했다.
 4. 보고에 바뀐 점, 실행한 명령과 결과, 하지 못한 확인을 적었다.
 <!-- repo-navigation:end -->
+
+<!-- local-model:begin -->
+## 로컬 모델에 맡겨 볼 일
+
+새 PC에서 Muse Glimmer 30B나 Qwen4-35B-A3B 같은 로컬 모델로 작업할 때 이 목록에서 고른다. 두 모델은 글과 이미지를 읽고 글만 쓴다. 이 저장소에서 돌려 본 기록은 아직 없으니(2026-12-29) 한 번에 한 가지만 맡기고, 위 규칙과 검사로 결과를 확인한다.
+
+- `src/js/modules/file/psd.js`의 레이어 순서·불투명도·혼합 모드 변환 점검, `tests/editor-roundtrip.mjs`에 사례 추가
+- `src/js/actions/reorder-layer.js`의 되돌리기에서 맨 위·맨 아래 레이어 처리 오류 찾기
+- `src/js/actions/store/image-store.js`의 참조 삭제와 저장 실패 처리 점검, `tests/image-store.test.mjs` 보강
+- `src/js/modules/file/text-layer.js`에서 아주 긴 줄과 UTF-8이 아닌 한글 텍스트 파일 처리 고치기
+- `src/js/languages/ko.json`의 메뉴 번역에서 빠진 문구와 어색한 용어 고치기
+- `src/js/config-menu.js`의 메뉴 항목과 실제 모듈 연결을 대조해 끊긴 메뉴 찾기
+- `README.md`의 PSD 지원 범위와 `src/js/modules/file/psd.js`의 경고 문구 대조
+- 편집 화면 캡처를 읽고 레이어 창·메뉴가 겹친 곳을 찾아 `src/css/layout.css` 고치기
+
+로컬 모델만으로 안 되는 일:
+
+- 저장한 PSD를 다른 PSD 프로그램에서 열어 확인
+- 브러시·선택·확대를 실제 브라우저에서 확인
+- 색과 화질 차이를 사람이 판단
+<!-- local-model:end -->
