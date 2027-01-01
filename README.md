@@ -5,33 +5,29 @@
 브라우저에서 사진을 편집하고 레이어가 있는 PSD를 주고받는 한국어 이미지 편집기입니다. ZIP을 내려받아 압축을 풀고 Chrome에서 `index.html`을 열면 됩니다. 배포용 번들은 `dist/`에 포함했습니다.
 
 <!-- code-structure:begin -->
-## 코드 구조
+## 아키텍처
 
 [**데이터 흐름 · 변경 영향 · 테스트 · 유지보수 보기 →**](./docs/code-atlas.md)
 
-![raster-studio · 코드 구조](./docs/code-structure.svg)
+![raster-studio · 아키텍처](./docs/code-structure.svg)
 
-[원본 SVG](./docs/code-structure.svg) · [분석 기준 `1148f51ccb`](https://github.com/33modeling/raster-studio/tree/1148f51ccbc07428a34a595fe14807c264c6e6f6)
+[원본 SVG](./docs/code-structure.svg) · [분석 기준 `efce5599a7`](https://github.com/33modeling/raster-studio/tree/efce5599a7e6d9161997186b7d163992ef887861)
 
 <details>
 <summary>그림에 표시한 경로와 근거</summary>
 
-- [`src/js/main.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/main.js)
-  - [L15](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/main.js#L15) 가져옴 → [`src/js/app.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/app.js)
-  - [L17](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/main.js#L17) 가져옴 → [`src/js/core/components/index.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/index.js)
-  - [L25](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/main.js#L25) 가져옴 → [`src/js/actions/index.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/actions/index.js)
-- [`src/js/actions/index.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/actions/index.js)
-  - [L1](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/actions/index.js#L1) 가져옴 → [`src/js/actions/activate-tool.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/actions/activate-tool.js)
-  - [L2](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/actions/index.js#L2) 가져옴 → [`src/js/actions/add-layer-filter.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/actions/add-layer-filter.js)
-  - [L3](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/actions/index.js#L3) 가져옴 → [`src/js/actions/autoresize-canvas.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/actions/autoresize-canvas.js)
-- [`src/js/core/components/index.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/index.js)
-  - [L2](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/index.js#L2) 가져옴 → [`src/js/core/components/color-input.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-input.js)
-  - [L3](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/index.js#L3) 가져옴 → [`src/js/core/components/color-picker-gradient.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-picker-gradient.js)
-  - [L4](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/index.js#L4) 가져옴 → [`src/js/core/components/number-input.js`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/number-input.js)
-- [`src/js/core/components/color-picker-gradient.js:62`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-picker-gradient.js#L62) · [`on_mouse_down_secondary_pick`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-picker-gradient.js#L62)
-  - [L73](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-picker-gradient.js#L73) 호출식 → [`set_hsv`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-picker-gradient.js#L121)
-  - [L83](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-picker-gradient.js#L83) 호출식 → [`generate_on_mouse_move_window`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-picker-gradient.js#L96)
-  - [L84](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-picker-gradient.js#L84) 호출식 → [`generate_on_mouse_up_window`](https://github.com/33modeling/raster-studio/blob/1148f51ccbc07428a34a595fe14807c264c6e6f6/src/js/core/components/color-picker-gradient.js#L112)
+- [`src/js/main.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/main.js)
+  - [L15](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/main.js#L15) 가져옴 → [`src/js/app.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/app.js)
+  - [L17](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/main.js#L17) 가져옴 → [`src/js/core/components/index.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/core/components/index.js)
+  - [L25](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/main.js#L25) 가져옴 → [`src/js/actions/index.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/actions/index.js)
+- [`src/js/actions/index.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/actions/index.js)
+  - [L1](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/actions/index.js#L1) 가져옴 → [`src/js/actions/activate-tool.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/actions/activate-tool.js)
+  - [L2](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/actions/index.js#L2) 가져옴 → [`src/js/actions/add-layer-filter.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/actions/add-layer-filter.js)
+  - [L3](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/actions/index.js#L3) 가져옴 → [`src/js/actions/autoresize-canvas.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/actions/autoresize-canvas.js)
+- [`src/js/core/components/index.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/core/components/index.js)
+  - [L2](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/core/components/index.js#L2) 가져옴 → [`src/js/core/components/color-input.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/core/components/color-input.js)
+  - [L3](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/core/components/index.js#L3) 가져옴 → [`src/js/core/components/color-picker-gradient.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/core/components/color-picker-gradient.js)
+  - [L4](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/core/components/index.js#L4) 가져옴 → [`src/js/core/components/number-input.js`](https://github.com/33modeling/raster-studio/blob/efce5599a7e6d9161997186b7d163992ef887861/src/js/core/components/number-input.js)
 
 [AGENTS.md](./AGENTS.md)
 
